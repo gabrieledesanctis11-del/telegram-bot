@@ -1,0 +1,25 @@
+import os
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import Application, ChatJoinRequestHandler, ContextTypes
+
+TOKEN = 8074551276:AAFnEz5afpsnX-q_tghXP6T-rZ7Tpx8LflY
+CHANNEL_ID = -1002908184404
+
+async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    r = update.chat_join_request
+    await r.approve()
+    
+    pulsante = InlineKeyboardMarkup([[
+        InlineKeyboardButton("SCRIVIMI ✅", url="https://t.me/gabbomoney")
+    ]])
+    
+    await context.bot.send_message(
+        r.from_user.id,
+        f"Ciao {r.from_user.first_name}!\n\n💰 GUADAGNA CON ME UNA SECONDA ENTRATA MENSILE\nVi aiuto a guadagnare dalle vulnerabilità del sistema. Veloce. Legale. Online.\n\n✅ 🇮🇹 Funziona: decine di persone dall'Italia hanno guadagnato con me.\n\nHai domande o dubbi? Scrivimi, ti dirò tutto"
+    )
+        reply_markup=pulsante
+    )
+
+app = Application.builder().token(TOKEN).build()
+app.add_handler(ChatJoinRequestHandler(handle))
+app.run_polling()
